@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>User List</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for u in users %}
+    <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>
+            <a href="/admin-panel/edit-user/{{ u.id }}/" class="btn btn-warning btn-sm">Edit</a>
+            <a href="/admin-panel/delete-user/{{ u.id }}/" class="btn btn-danger btn-sm">Delete</a>
+
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
